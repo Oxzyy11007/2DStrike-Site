@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<title>2DStrike — скриншоты FFA</title>
+<body style="background:#111;color:#eee;font-family:sans-serif;margin:24px">
+<h1 style="font-size:20px">«Каждый за себя» — скриншоты матчей</h1>
+<p style="color:#999;font-size:14px">Все кадры сняты e2e-скриптами прямо из игры. Нажми на фото, чтобы открыть его полноценно.</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<figure><img class="shot" src="2dstrike/tools/_visual/baked_map_zavod.png" width="620" style="max-width:100%;border:1px solid #444;cursor:zoom-in"><figcaption>Карта «Завод» после запекания: Floor+Walls рисуются двумя текстурами вместо 4512 спрайтов — 4831 узел → 315 (коммит effc330, ветка perf/baked-map-render)</figcaption></figure>
+<figure><img class="shot" src="2dstrike/tools/_visual/scoreboard_10_9.png" width="620" style="max-width:100%;border:1px solid #444;cursor:zoom-in"><figcaption>Онлайн TDM «Счёт до 10»: финал 10:9 на 19-м раунде, таб с реальной статистикой ботов — K/D/A/ADR (прогон 72, x100)</figcaption></figure>
+<figure><img class="shot" src="2dstrike/tools/_visual/ffa_minimap.png" width="620" style="max-width:100%;border:1px solid #444;cursor:zoom-in"><figcaption>Финал: игрок по центру, миникарта с ботами (коммит 9ab8f19)</figcaption></figure>
+<figure><img class="shot" src="2dstrike/tools/_visual/ffa_off_t150.png" width="620" style="max-width:100%;border:1px solid #444;cursor:zoom-in"><figcaption>Оффлайн FFA, t=150 (до фикса камеры)</figcaption></figure>
+<figure><img class="shot" src="2dstrike/tools/_visual/host_t150.png" width="620" style="max-width:100%;border:1px solid #444;cursor:zoom-in"><figcaption>Онлайн FFA, хост t=150 (до фикса камеры)</figcaption></figure>
+</div>
+
+<div id="lightbox" style="position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;cursor:zoom-out">
+  <img id="lightbox-img" alt="" style="max-width:96vw;max-height:88vh;border:1px solid #555">
+  <p id="lightbox-cap" style="color:#bbb;font-size:14px;margin:0"></p>
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById('lightbox');
+  var img = document.getElementById('lightbox-img');
+  var cap = document.getElementById('lightbox-cap');
+  function open(fig) {
+    var shot = fig.querySelector('img');
+    var text = fig.querySelector('figcaption');
+    img.src = shot.src;
+    img.alt = shot.alt || '';
+    cap.textContent = text ? text.textContent : '';
+    box.style.display = 'flex';
+  }
+  function close() { box.style.display = 'none'; img.src = ''; cap.textContent = ''; }
+  document.querySelectorAll('figure').forEach(function (fig) {
+    fig.querySelector('img').addEventListener('click', function () { open(fig); });
+  });
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body></html>
