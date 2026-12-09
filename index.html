@@ -1,16 +1,84 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8">
-<title>2DStrike — скриншоты</title>
-<body style="background:#111;color:#eee;font-family:sans-serif;margin:24px">
-<h1 style="font-size:20px">2DStrike — миникарта в стиле CS2</h1>
-<p style="color:#999;font-size:14px">Кадр снят e2e-скриптом прямо из игры. Нажми на фото, чтобы открыть его полноценно.</p>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2DStrike — доказательства: вход jinx</title>
+<body style="background:#111;color:#eee;font-family:system-ui,sans-serif;margin:16px;max-width:900px">
+<h1 style="font-size:20px;margin:0 0 4px">2DStrike — вход jinx / 123456</h1>
+<p style="color:#999;font-size:14px;margin:0 0 20px">
+  Кадры сняты самим движком Godot 4.7.2 (.NET) под виртуальным дисплеем: клиент вошёл в боевую базу Supabase,
+  данных не подставлял. Нажми на кадр, чтобы открыть в полном размере.
+</p>
+
+<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Самые свежие кадры</h2>
 <div style="display:flex;gap:16px;flex-wrap:wrap">
-<figure><img class="shot" src="2dstrike/tools/_visual/minimap_cs2.png" width="620" style="max-width:100%;border:1px solid #444;cursor:zoom-in"><figcaption>Миникарта в стиле CS2: тёмная подложка, скругление, рамка с тенью, стены-силуэты, точки игроков с тёмной обводкой. Игровой кадр FFA на «Заводе» с запечённой картой</figcaption></figure>
+<figure style="margin:0;max-width:100%">
+  <img class="shot" src="2dstrike/tools/_visual/player_under_smoke.png" alt="player_under_smoke.png — кадр от 07.12.2026 09:47" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
+  <figcaption style="color:#bbb;font-size:13px">player_under_smoke.png — 07.12.2026 09:47, 79 451 байт</figcaption>
+</figure>
+<figure style="margin:0;max-width:100%">
+  <img class="shot" src="2dstrike/tools/_visual/shot_zoom2.png" alt="shot_zoom2.png — кадр от 07.12.2026 06:35" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
+  <figcaption style="color:#bbb;font-size:13px">shot_zoom2.png — 07.12.2026 06:35, 185 142 байт</figcaption>
+</figure>
+<figure style="margin:0;max-width:100%">
+  <img class="shot" src="2dstrike/tools/_visual/match_t600.png" alt="match_t600.png — кадр от 06.12.2026 23:01" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
+  <figcaption style="color:#bbb;font-size:13px">match_t600.png — 06.12.2026 23:01, 731 199 байт</figcaption>
+</figure>
+</div>
+
+<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Лобби после входа</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<figure style="margin:0;max-width:100%">
+  <img class="shot" src="2dstrike/tools/_visual/proof/login_lobby.png" alt="Лобби после входа: NICKNAME: jinx, ID: 265" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
+  <figcaption style="color:#bbb;font-size:13px">NICKNAME: jinx, ID: 265, аватар из хранилища и полоса опыта 0 / 50 000</figcaption>
+</figure>
+<figure style="margin:0;max-width:100%">
+  <img class="shot" src="2dstrike/tools/_visual/proof/lobby_clan.png" alt="Лобби после ответа базы по клану: [−28] Team −28" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
+  <figcaption style="color:#bbb;font-size:13px">Тот же экран после ответа базы по клану: [−28] Team −28</figcaption>
+</figure>
+</div>
+
+<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Сам файл аватара с сервера</h2>
+<figure style="margin:0">
+  <img class="shot" src="2dstrike/tools/_visual/proof/avatar_265.png" alt="Аватар игрока jinx, PNG 256×256" width="200" style="border:1px solid #444;cursor:zoom-in;image-rendering:auto">
+  <figcaption style="color:#bbb;font-size:13px">players/265/players_265_1791730039_1.png — 103 813 байт, PNG 256×256, отдан хранилищем Supabase по HTTP 200</figcaption>
+</figure>
+
+<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Другие страницы игры</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<figure style="margin:0;max-width:100%">
+  <img class="shot" src="2dstrike/tools/_visual/proof/profile_page.png" alt="Профиль игрока: панель Friends 0/0" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
+  <figcaption style="color:#bbb;font-size:13px">Что открывается по кнопке профиля: панель Friends 0/0 (список друзей пуст). Похоже на баг раскладки экранов — разбираюсь отдельно</figcaption>
+</figure>
+<figure style="margin:0;max-width:100%">
+  <img class="shot" src="2dstrike/tools/_visual/proof/settings_page.png" alt="Страница настроек игры" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
+  <figcaption style="color:#bbb;font-size:13px">Страница настроек игры</figcaption>
+</figure>
+</div>
+
+<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Ответы базы, на которых это построено</h2>
+<p style="font-size:14px;color:#bbb;margin:0 0 8px">
+  <a style="color:#e8b64a" href="2dstrike/tools/_visual/proof/session_log.txt">session_log.txt</a> — сырые ответы
+  <code>login_user</code>, <code>get_player_profile</code>, <code>get_player_rank</code>, <code>update_my_avatar</code>, загрузки аватара.
+</p>
+<pre style="background:#1a1a1a;border:1px solid #333;padding:12px;font-size:12px;overflow:auto;color:#ccc">POST /rest/v1/rpc/login_user  {p_login: "jinx", p_password: "123456"}
+HTTP 200
+  id: 265            nickname: "jinx"        login: "jinx"
+  xp: 0              kills: 0               deaths: 0
+  avatar_path: "players/265/players_265_1791730039_1.png"
+  clan_tag: "-28"    clan_name: "Team -28"   role: "user"
+  session_token: 48 hex (скрыт)              online: true
+
+GET /storage/v1/object/public/avatars/players/265/players_265_1791730039_1.png
+HTTP 200  image/png  103813 байт</pre>
+
+<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Миникарта в стиле CS2</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<figure style="margin:0;max-width:100%"><img class="shot" src="2dstrike/tools/_visual/minimap_cs2.png" alt="Игровой кадр FFA на «Заводе» с запечённой картой" width="620" style="max-width:100%;border:1px solid #444;cursor:zoom-in"><figcaption style="color:#bbb;font-size:13px">Игровой кадр FFA на «Заводе» с запечённой картой</figcaption></figure>
 </div>
 
 <div id="lightbox" style="position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;cursor:zoom-out">
   <img id="lightbox-img" alt="" style="max-width:96vw;max-height:88vh;border:1px solid #555">
-  <p id="lightbox-cap" style="color:#bbb;font-size:14px;margin:0"></p>
+  <p id="lightbox-cap" style="color:#bbb;font-size:14px;margin:0;padding:0 12px;text-align:center"></p>
 </div>
 
 <script>
