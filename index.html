@@ -1,105 +1,79 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2DStrike — доказательства: вход jinx</title>
-<body style="background:#111;color:#eee;font-family:system-ui,sans-serif;margin:16px;max-width:900px">
-<h1 style="font-size:20px;margin:0 0 4px">2DStrike — вход jinx / 123456</h1>
+<title>2DStrike — кадры интерфейса</title>
+<body style="background:#111;color:#eee;font-family:system-ui,sans-serif;margin:16px;max-width:1100px">
+<h1 style="font-size:22px;margin:0 0 4px">Кадры интерфейса: кик-воут и меню паузы</h1>
 <p style="color:#999;font-size:14px;margin:0 0 20px">
-  Кадры сняты самим движком Godot 4.7.2 (.NET) под виртуальным дисплеем: клиент вошёл в боевую базу Supabase,
-  данных не подставлял. Нажми на кадр, чтобы открыть в полном размере.
+  Кадры сняты самим движком Godot 4.7.2 (.NET) под виртуальным дисплеем на софтверном Vulkan (lavapipe), 1280×720.
+  Состояния панели подавались в неё напрямую, без живого матча. Нажми на кадр, чтобы открыть в полном размере.
 </p>
 
-<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Самые свежие кадры</h2>
-<div style="display:flex;gap:16px;flex-wrap:wrap">
-<figure style="margin:0;max-width:100%">
-  <img class="shot" src="2dstrike/tools/_visual/player_under_smoke.png" alt="player_under_smoke.png — кадр от 07.12.2026 09:47" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
-  <figcaption style="color:#bbb;font-size:13px">player_under_smoke.png — 07.12.2026 09:47, 79 451 байт</figcaption>
-</figure>
-<figure style="margin:0;max-width:100%">
-  <img class="shot" src="2dstrike/tools/_visual/shot_zoom2.png" alt="shot_zoom2.png — кадр от 07.12.2026 06:35" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
-  <figcaption style="color:#bbb;font-size:13px">shot_zoom2.png — 07.12.2026 06:35, 185 142 байт</figcaption>
-</figure>
-<figure style="margin:0;max-width:100%">
-  <img class="shot" src="2dstrike/tools/_visual/match_t600.png" alt="match_t600.png — кадр от 06.12.2026 23:01" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
-  <figcaption style="color:#bbb;font-size:13px">match_t600.png — 06.12.2026 23:01, 731 199 байт</figcaption>
-</figure>
-</div>
-
-<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Лобби после входа</h2>
-<div style="display:flex;gap:16px;flex-wrap:wrap">
-<figure style="margin:0;max-width:100%">
-  <img class="shot" src="2dstrike/tools/_visual/proof/login_lobby.png" alt="Лобби после входа: NICKNAME: jinx, ID: 265" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
-  <figcaption style="color:#bbb;font-size:13px">NICKNAME: jinx, ID: 265, аватар из хранилища и полоса опыта 0 / 50 000</figcaption>
-</figure>
-<figure style="margin:0;max-width:100%">
-  <img class="shot" src="2dstrike/tools/_visual/proof/lobby_clan.png" alt="Лобби после ответа базы по клану: [−28] Team −28" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
-  <figcaption style="color:#bbb;font-size:13px">Тот же экран после ответа базы по клану: [−28] Team −28</figcaption>
-</figure>
-</div>
-
-<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Сам файл аватара с сервера</h2>
+<h2 style="font-size:18px;color:#e8b64a;margin:28px 0 4px">Панель голосования за кик</h2>
+<h3 style="font-size:16px;color:#bbb;margin:16px 0 8px">1. Список игроков</h3>
 <figure style="margin:0">
-  <img class="shot" src="2dstrike/tools/_visual/proof/avatar_265.png" alt="Аватар игрока jinx, PNG 256×256" width="200" style="border:1px solid #444;cursor:zoom-in;image-rendering:auto">
-  <figcaption style="color:#bbb;font-size:13px">players/265/players_265_1791730039_1.png — 103 813 байт, PNG 256×256, отдан хранилищем Supabase по HTTP 200</figcaption>
+  <a href="shots/vote_1_players.png" aria-label="Список игроков для голосования за кик"><img src="shots/vote_1_players.png" width="1280" height="720" alt="Список игроков для голосования за кик" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Кого исключаем: кандидаты, пустой ник показывается как «Игрок 5»</figcaption>
 </figure>
 
-<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Другие страницы игры</h2>
-<div style="display:flex;gap:16px;flex-wrap:wrap">
-<figure style="margin:0;max-width:100%">
-  <img class="shot" src="2dstrike/tools/_visual/proof/profile_page.png" alt="Профиль игрока: панель Friends 0/0" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
-  <figcaption style="color:#bbb;font-size:13px">Что открывается по кнопке профиля: панель Friends 0/0 (список друзей пуст). Похоже на баг раскладки экранов — разбираюсь отдельно</figcaption>
+<h3 style="font-size:16px;color:#bbb;margin:16px 0 8px">2. Выбор причины</h3>
+<figure style="margin:0">
+  <a href="shots/vote_2_reasons.png" aria-label="Выбор причины кика"><img src="shots/vote_2_reasons.png" width="1280" height="720" alt="Выбор причины кика" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Шесть причин; сервер проверит её по своим логам</figcaption>
 </figure>
-<figure style="margin:0;max-width:100%">
-  <img class="shot" src="2dstrike/tools/_visual/proof/settings_page.png" alt="Страница настроек игры" width="720" style="max-width:100%;border:1px solid #444;cursor:zoom-in">
-  <figcaption style="color:#bbb;font-size:13px">Страница настроек игры</figcaption>
+
+<h3 style="font-size:16px;color:#bbb;margin:16px 0 8px">3. Идёт голосование</h3>
+<figure style="margin:0">
+  <a href="shots/vote_3_running.png" aria-label="Идущее голосование: счёт и таймер"><img src="shots/vote_3_running.png" width="1280" height="720" alt="Идущее голосование: счёт и таймер" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Счёт, окно 27 из 30 секунд, кнопки ЗА/ПРОТИВ; список причин убран</figcaption>
 </figure>
-</div>
 
-<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Ответы базы, на которых это построено</h2>
-<p style="font-size:14px;color:#bbb;margin:0 0 8px">
-  <a style="color:#e8b64a" href="2dstrike/tools/_visual/proof/session_log.txt">session_log.txt</a> — сырые ответы
-  <code>login_user</code>, <code>get_player_profile</code>, <code>get_player_rank</code>, <code>update_my_avatar</code>, загрузки аватара.
-</p>
-<pre style="background:#1a1a1a;border:1px solid #333;padding:12px;font-size:12px;overflow:auto;color:#ccc">POST /rest/v1/rpc/login_user  {p_login: "jinx", p_password: "123456"}
-HTTP 200
-  id: 265            nickname: "jinx"        login: "jinx"
-  xp: 0              kills: 0               deaths: 0
-  avatar_path: "players/265/players_265_1791730039_1.png"
-  clan_tag: "-28"    clan_name: "Team -28"   role: "user"
-  session_token: 48 hex (скрыт)              online: true
+<h3 style="font-size:16px;color:#bbb;margin:16px 0 8px">4. Кулдаун</h3>
+<figure style="margin:0">
+  <a href="shots/vote_4_cooldown.png" aria-label="Кулдаун до следующего голосования"><img src="shots/vote_4_cooldown.png" width="1280" height="720" alt="Кулдаун до следующего голосования" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Обратный отсчёт до следующего голосования — 174 секунды</figcaption>
+</figure>
+<h2 style="font-size:20px;color:#e8b64a;margin:36px 0 4px">Меню паузы — до и после</h2>
+<p style="color:#999;font-size:14px;margin:0 0 8px">Esc во время матча. Те же кадры из движка, до правки и после.</p>
 
-GET /storage/v1/object/public/avatars/players/265/players_265_1791730039_1.png
-HTTP 200  image/png  103813 байт</pre>
+<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Было</h3>
+<figure style="margin:0">
+  <a href="shots/pause_before.png" aria-label="Меню паузы до переделки"><img src="shots/pause_before.png" width="1280" height="720" alt="Меню паузы до переделки: серые кнопки движка, разнобой в регистре" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Кнопки по умолчанию, белая рамка фокуса, подписи в разном регистре</figcaption>
+</figure>
 
-<h2 style="font-size:16px;color:#e8b64a;margin:24px 0 8px">Миникарта в стиле CS2</h2>
-<div style="display:flex;gap:16px;flex-wrap:wrap">
-<figure style="margin:0;max-width:100%"><img class="shot" src="2dstrike/tools/_visual/minimap_cs2.png" alt="Игровой кадр FFA на «Заводе» с запечённой картой" width="620" style="max-width:100%;border:1px solid #444;cursor:zoom-in"><figcaption style="color:#bbb;font-size:13px">Игровой кадр FFA на «Заводе» с запечённой картой</figcaption></figure>
-</div>
+<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Стало: рельс как в главном меню</h3>
+<figure style="margin:0">
+  <a href="shots/pause_rail.png" aria-label="Меню паузы: иконочный рельс слева, зона действий справа"><img src="shots/pause_rail.png" width="1280" height="720" alt="Меню паузы: слева иконочный рельс с золотой полоской у активного пункта, справа карточка действий" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Слева — тот же иконочный рельс, что в главном меню (те же плитки, 28 px иконки, золотая полоска у активного пункта). Справа — карточка действий, приглушённый матч виден вокруг</figcaption>
+</figure>
 
-<div id="lightbox" style="position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;cursor:zoom-out">
-  <img id="lightbox-img" alt="" style="max-width:96vw;max-height:88vh;border:1px solid #555">
-  <p id="lightbox-cap" style="color:#bbb;font-size:14px;margin:0;padding:0 12px;text-align:center"></p>
-</div>
+<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Другой пункт рельса: смена стороны</h3>
+<figure style="margin:0">
+  <a href="shots/pause_rail_team.png" aria-label="Меню паузы: выбран пункт «Смена стороны»"><img src="shots/pause_rail_team.png" width="1280" height="720" alt="Меню паузы: выбран пункт смены стороны, справа кнопка «Сменить сторону»" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Плитка выбранного пункта получает золотую полоску, справа меняется заголовок, пояснение и кнопка</figcaption>
+</figure>
 
-<script>
-(function () {
-  var box = document.getElementById('lightbox');
-  var img = document.getElementById('lightbox-img');
-  var cap = document.getElementById('lightbox-cap');
-  function open(fig) {
-    var shot = fig.querySelector('img');
-    var text = fig.querySelector('figcaption');
-    img.src = shot.src;
-    img.alt = shot.alt || '';
-    cap.textContent = text ? text.textContent : '';
-    box.style.display = 'flex';
-  }
-  function close() { box.style.display = 'none'; img.src = ''; cap.textContent = ''; }
-  document.querySelectorAll('figure').forEach(function (fig) {
-    fig.querySelector('img').addEventListener('click', function () { open(fig); });
-  });
-  box.addEventListener('click', close);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-})();
-</script>
+<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Голосование поверх паузы</h3>
+<figure style="margin:0">
+  <a href="shots/pause_rail_vote.png" aria-label="Голосование за кик, открытое из паузы"><img src="shots/pause_rail_vote.png" width="1280" height="720" alt="Панель голосования за кик поверх приглушённого матча" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Пункт «Голосование» открывает панель кика поверх паузы; после закрытия возвращается окно «ПАУЗА»</figcaption>
+</figure>
+
+<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Маленькое окно, 960×540</h3>
+<figure style="margin:0">
+  <a href="shots/pause_rail_small.png" aria-label="Меню паузы в окне 960 на 540"><img src="shots/pause_rail_small.png" width="960" height="540" alt="Меню паузы в окне 960 на 540: рельс и карточка целиком влезают" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Рельс, заголовок с кнопкой-стрелкой и карточка влезают целиком, ничего не обрезано</figcaption>
+</figure>
+<h2 style="font-size:20px;color:#e8b64a;margin:36px 0 4px">Главное меню</h2>
+<p style="color:#999;font-size:14px;margin:0 0 8px">Экран загрузки и само меню, как их видит игрок сейчас.</p>
+<figure style="margin:0">
+  <a href="shots/menu_loading.png" aria-label="Экран загрузки"><img src="shots/menu_loading.png" width="1280" height="720" alt="Экран загрузки: логотип и полоса прогресса" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Загрузка: логотип, полоса, процент и совет</figcaption>
+</figure>
+<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Меню</h3>
+<figure style="margin:0">
+  <a href="shots/main_menu.png" aria-label="Главное меню"><img src="shots/main_menu.png" width="1280" height="720" alt="Главное меню: боковые иконки, карточка профиля, кнопка ИГРАТЬ" style="width:100%;height:auto;border:1px solid #333"></a>
+  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Слева иконки разделов, сверху карточка профиля, справа снизу «ИГРАТЬ»</figcaption>
+</figure>
 </body></html>
