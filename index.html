@@ -2,7 +2,25 @@
 <html lang="ru"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2DStrike — кадры интерфейса</title>
-<body style="background:#111;color:#eee;font-family:system-ui,sans-serif;margin:16px;max-width:1100px">
+<head>
+<style>
+  :root { color-scheme: dark; }
+  body { background:#111; color:#eee; font-family:system-ui,sans-serif; margin:16px; max-width:1100px }
+  a.shot { display:block; }
+  a.shot:focus-visible { outline:2px solid #e8b64a; outline-offset:2px }
+  #viewer { position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center;
+            gap:10px; padding:16px; background:#000e; }
+  #viewer.open { display:flex }
+  #viewer img { max-width:100%; max-height:calc(100vh - 110px); height:auto; border:1px solid #333; background:#000 }
+  #viewer p { margin:0; color:#ddd; font-size:14px; text-align:center; max-width:900px }
+  #viewer button { align-self:center; background:#222; color:#eee; border:1px solid #444; border-radius:6px;
+                   padding:8px 16px; font:inherit; cursor:pointer }
+  #viewer button:hover { background:#2c2c2c }
+  #viewer button:focus-visible { outline:2px solid #e8b64a; outline-offset:2px }
+  @media (prefers-reduced-motion: no-preference) { #viewer { transition:opacity .12s ease } }
+</style>
+</head>
+<body>
 <h1 style="font-size:22px;margin:0 0 4px">Кадры интерфейса: кик-воут и меню паузы</h1>
 <p style="color:#999;font-size:14px;margin:0 0 20px">
   Кадры сняты самим движком Godot 4.7.2 (.NET) под виртуальным дисплеем на софтверном Vulkan (lavapipe), 1280×720.
@@ -56,7 +74,7 @@
 
 <h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Голосование поверх паузы</h3>
 <figure style="margin:0">
-  <a href="shots/pause_rail_vote.png" aria-label="Голосование за кик, открытое из паузы"><img src="shots/pause_rail_vote.png" width="1280" height="720" alt="Панель голосования за кик поверх приглушённого матча" style="width:100%;height:auto;border:1px solid #333"></a>
+  <a href="shots/pause_rail_vote.png" aria-label="Голосование за кик"><img src="shots/pause_rail_vote.png" width="1280" height="720" alt="Панель голосования за кик поверх приглушённого матча" style="width:100%;height:auto;border:1px solid #333"></a>
   <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Пункт «Голосование» открывает панель кика поверх паузы; после закрытия возвращается окно «ПАУЗА»</figcaption>
 </figure>
 
@@ -76,4 +94,44 @@
   <a href="shots/main_menu.png" aria-label="Главное меню"><img src="shots/main_menu.png" width="1280" height="720" alt="Главное меню: боковые иконки, карточка профиля, кнопка ИГРАТЬ" style="width:100%;height:auto;border:1px solid #333"></a>
   <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Слева иконки разделов, сверху карточка профиля, справа снизу «ИГРАТЬ»</figcaption>
 </figure>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Просмотр кадра">
+  <img id="viewer-img" alt="">
+  <p id="viewer-caption"></p>
+  <button type="button" id="viewer-close">Закрыть</button>
+</div>
+<script>
+(function () {
+  var viewer = document.getElementById('viewer');
+  var img = document.getElementById('viewer-img');
+  var caption = document.getElementById('viewer-caption');
+  var close = document.getElementById('viewer-close');
+  var lastFocus = null;
+
+  document.querySelectorAll('a[href^="shots/"]').forEach(function (link) {
+    link.classList.add('shot');
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      var shot = link.querySelector('img');
+      lastFocus = link;
+      img.src = link.getAttribute('href');
+      img.alt = shot ? shot.alt : '';
+      caption.textContent = link.getAttribute('aria-label') || img.alt;
+      viewer.classList.add('open');
+      close.focus();
+    });
+  });
+
+  function hide() {
+    viewer.classList.remove('open');
+    img.removeAttribute('src');
+    if (lastFocus) { lastFocus.focus(); }
+  }
+
+  close.addEventListener('click', hide);
+  viewer.addEventListener('click', function (event) { if (event.target === viewer) { hide(); } });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && viewer.classList.contains('open')) { hide(); }
+  });
+})();
+</script>
 </body></html>
