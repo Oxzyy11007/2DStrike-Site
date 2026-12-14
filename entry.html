@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D Strike Legacy — вход</title>
+<style>
+:root{
+  --bg:#0d1117;
+  --fg:#e6edf3;
+  --accent:#f2542d;
+  --heading:#ffffff;
+  --radius:8px;
+  --muted:#8b949e;
+  --line:#21262d;
+  --field:#161b22;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.scene{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(24px,6vw,64px);
+  position:relative;
+  overflow:hidden;
+}
+/* тёмная сцена: один мягкий луч за фокусом экрана */
+.scene::before{
+  content:"";
+  position:absolute;
+  inset:auto -20% -55% -20%;
+  height:70%;
+  background:radial-gradient(ellipse at 50% 100%, rgba(242,84,45,.14), transparent 65%);
+  pointer-events:none;
+}
+.card{
+  width:100%;
+  max-width:440px;
+  position:relative;
+  text-align:center;
+}
+.logo{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--heading);
+  font-size:18px;
+  text-decoration:none;
+}
+.logo-mark{
+  width:22px;height:22px;
+  border-radius:6px;
+  background:var(--accent);
+  display:inline-block;
+  position:relative;
+}
+.logo-mark::after{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border-radius:2px;
+  background:var(--bg);
+}
+.eyebrow{
+  margin:28px 0 0;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.22em;
+  color:var(--accent);
+  text-transform:uppercase;
+}
+h1{
+  margin:10px 0 0;
+  font-size:clamp(28px,6vw,40px);
+  line-height:1.15;
+  letter-spacing:-.01em;
+  color:var(--heading);
+  font-weight:800;
+}
+.lede{
+  margin:14px auto 0;
+  max-width:40ch;
+  color:var(--muted);
+  font-size:15px;
+}
+.actions{
+  margin-top:28px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.btn{
+  appearance:none;
+  border:0;
+  border-radius:var(--radius);
+  padding:14px 20px;
+  font:inherit;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.06em;
+  cursor:pointer;
+  transition:transform .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{cursor:default;opacity:.7}
+.btn-primary{background:var(--accent);color:#1a0e08}
+.btn-primary:hover:not(:disabled){background:#ff6438}
+.btn-ghost{
+  background:transparent;
+  color:var(--fg);
+  border:1px solid var(--line);
+}
+.btn-ghost:hover:not(:disabled){border-color:var(--muted)}
+:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+.panel{
+  margin-top:16px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--field);
+  padding:14px 16px;
+  font-size:14px;
+  text-align:left;
+}
+.panel[hidden]{display:none}
+.panel-error{border-color:#7d2e1c;color:#ffa198}
+.panel-success{border-color:#2e5d34;color:#7ee287}
+.panel p{margin:0}
+.spinner{
+  display:inline-block;
+  width:14px;height:14px;
+  border:2px solid rgba(26,14,8,.35);
+  border-top-color:#1a0e08;
+  border-radius:50%;
+  vertical-align:-2px;
+  margin-right:8px;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.items{
+  margin:32px 0 0;
+  padding:0;
+  list-style:none;
+  text-align:left;
+  display:grid;
+  gap:10px;
+}
+.items li{
+  display:flex;
+  gap:12px;
+  font-size:14px;
+  color:var(--muted);
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:rgba(22,27,34,.6);
+}
+.items b{color:var(--fg);font-weight:600}
+.items .dot{
+  flex:0 0 auto;
+  width:8px;height:8px;
+  margin-top:6px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.status{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  padding:14px clamp(24px,6vw,64px) calc(14px + env(safe-area-inset-bottom));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:13px;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+}
+.status .lamp{
+  width:8px;height:8px;border-radius:50%;
+  background:#3fb950;
+  box-shadow:0 0 6px rgba(63,185,80,.8);
+}
+.login-form{
+  margin-top:16px;
+  display:grid;
+  gap:10px;
+  text-align:left;
+}
+.login-form[hidden]{display:none}
+.login-form label{
+  font-size:13px;
+  color:var(--muted);
+  display:grid;
+  gap:4px;
+}
+.login-form input{
+  font:inherit;
+  font-size:15px;
+  color:var(--fg);
+  background:var(--field);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:10px 12px;
+}
+.login-form input:focus-visible{outline-offset:0}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<main class="scene">
+  <section class="card" aria-labelledby="headline">
+    <a class="logo" href="index.html" aria-label="2D Strike Legacy — на страницу кадров интерфейса">
+      <span class="logo-mark" aria-hidden="true"></span>2D STRIKE
+    </a>
+    <p class="eyebrow">2D STRIKE LEGACY</p>
+    <h1 id="headline">Один тап до первого раунда</h1>
+    <p class="lede">Играйте гостем без интернета или войдите в аккаунт, чтобы сохранять прогресс и играть по сети. Аккаунт понадобится только для сетевых матчей.</p>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="guest-btn" type="button">ИГРАТЬ ГОСТЕМ</button>
+      <button class="btn btn-ghost" id="login-toggle" type="button" aria-expanded="false" aria-controls="login-form">Вход и регистрация</button>
+    </div>
+
+    <form class="login-form" id="login-form" hidden novalidate>
+      <label>Логин
+        <input type="text" name="login" autocomplete="username" id="login-field">
+      </label>
+      <label>Пароль
+        <input type="password" name="password" autocomplete="current-password" id="password-field">
+      </label>
+      <button class="btn btn-primary" type="submit">ВОЙТИ</button>
+    </form>
+
+    <div class="panel panel-error" id="login-error" hidden role="alert">
+      <p>Введите логин и пароль — без них сетевой вход не открыть.</p>
+    </div>
+
+    <div class="panel" id="connecting" hidden role="status">
+      <p><span class="spinner" aria-hidden="true"></span>Подключаемся к оффлайн-меню…</p>
+    </div>
+
+    <div class="panel panel-success" id="guest-ok" hidden role="status">
+      <p>Вошли гостем. Оффлайн-меню доступно, статистика не сохраняется — сетевые матчи включатся после входа в аккаунт.</p>
+    </div>
+
+    <ul class="items">
+      <li><span class="dot" aria-hidden="true"></span><span><b>Гость</b> — офлайн-меню, при выходе в сеть — предложение войти или зарегистрироваться</span></li>
+      <li><span class="dot" aria-hidden="true"></span><span><b>Вход и регистрация</b> по логину и паролю, прогресс и статистика сохраняются в облаке</span></li>
+      <li><span class="dot" aria-hidden="true"></span><span><b>Единая тёмная сцена</b> без бокового бара: логотип, три кнопки, статус подключения внизу</span></li>
+    </ul>
+  </section>
+
+  <footer class="status">
+    <span class="lamp" aria-hidden="true"></span>
+    <span id="status-text">Подключение: онлайн</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var guestBtn = document.getElementById('guest-btn');
+  var connecting = document.getElementById('connecting');
+  var guestOk = document.getElementById('guest-ok');
+  var statusText = document.getElementById('status-text');
+  var loginToggle = document.getElementById('login-toggle');
+  var loginForm = document.getElementById('login-form');
+  var loginError = document.getElementById('login-error');
+  var loginField = document.getElementById('login-field');
+  var passwordField = document.getElementById('password-field');
+  var timer = null;
+
+  function show(el) { el.hidden = false; }
+  function hide(el) { el.hidden = true; }
+
+  guestBtn.addEventListener('click', function () {
+    guestBtn.disabled = true;
+    guestBtn.textContent = 'ПОДКЛЮЧЕНИЕ…';
+    hide(guestOk);
+    show(connecting);
+    statusText.textContent = 'Подключение: вход гостем…';
+    timer = setTimeout(function () {
+      hide(connecting);
+      show(guestOk);
+      statusText.textContent = 'Подключение: гостевой режим';
+      guestBtn.disabled = false;
+      guestBtn.textContent = 'ИГРАТЬ ГОСТЕМ';
+    }, 900);
+  });
+
+  loginToggle.addEventListener('click', function () {
+    var open = loginForm.hidden;
+    loginForm.hidden = !open;
+    loginToggle.setAttribute('aria-expanded', String(open));
+    loginToggle.textContent = open ? 'Свернуть вход' : 'Вход и регистрация';
+    if (open) { hide(loginError); loginField.focus(); }
+  });
+
+  loginForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!loginField.value.trim() || !passwordField.value.trim()) {
+      show(loginError);
+      return;
+    }
+    hide(loginError);
+    statusText.textContent = 'Подключение: вход как ' + loginField.value.trim() + '…';
+  });
+})();
+</script>
+</body>
+</html>
