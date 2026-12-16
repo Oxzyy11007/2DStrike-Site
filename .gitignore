@@ -1,0 +1,8 @@
+# Local scratch artifacts of this workspace (not part of the site)
+.backup-*/
+haze/
+preload-mock/
+*.whl
+
+# Separate game repository with its own GitHub remote (Oxzyy11007/2DStrike-New-Way)
+2dstrike/

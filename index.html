@@ -18,13 +18,21 @@
   #viewer button:hover { background:#2c2c2c }
   #viewer button:focus-visible { outline:2px solid #e8b64a; outline-offset:2px }
   @media (prefers-reduced-motion: no-preference) { #viewer { transition:opacity .12s ease } }
+  a.entry-link { display:inline-flex; align-items:center; min-height:44px; padding:10px 16px; background:#f2542d; color:#1a0e08;
+                 font-weight:700; text-decoration:none; border-radius:8px }
+  a.entry-link:hover { background:#ff6438 }
+  a.entry-link:focus-visible { outline:2px solid #e8b64a; outline-offset:2px }
 </style>
 </head>
 <body>
+<main>
 <h1 style="font-size:22px;margin:0 0 4px">Кадры интерфейса: кик-воут и меню паузы</h1>
 <p style="color:#999;font-size:14px;margin:0 0 20px">
   Кадры сняты самим движком Godot 4.7.2 (.NET) под виртуальным дисплеем на софтверном Vulkan (lavapipe), 1280×720.
   Состояния панели подавались в неё напрямую, без живого матча. Нажми на кадр, чтобы открыть в полном размере.
+</p>
+<p style="margin:0 0 24px">
+  <a class="entry-link" href="entry.html">Экран входа «Сцена перед боем»</a>
 </p>
 
 <h2 style="font-size:18px;color:#e8b64a;margin:28px 0 4px">Панель голосования за кик</h2>
@@ -94,6 +102,7 @@
   <a href="shots/main_menu.png" aria-label="Главное меню"><img src="shots/main_menu.png" width="1280" height="720" alt="Главное меню: боковые иконки, карточка профиля, кнопка ИГРАТЬ" style="width:100%;height:auto;border:1px solid #333"></a>
   <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Слева иконки разделов, сверху карточка профиля, справа снизу «ИГРАТЬ»</figcaption>
 </figure>
+</main>
 <div id="viewer" role="dialog" aria-modal="true" aria-label="Просмотр кадра">
   <img id="viewer-img" alt="">
   <p id="viewer-caption"></p>

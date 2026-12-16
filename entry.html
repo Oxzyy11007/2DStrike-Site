@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1117">
 <title>2D Strike Legacy — вход</title>
 <style>
 :root{
@@ -13,12 +14,18 @@
   --radius:8px;
   --muted:#8b949e;
   --line:#21262d;
+  --line-strong:#6e7681;
   --field:#161b22;
+  --btn-text:#1a0e08;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
 body{
   margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
   background:var(--bg);
   color:var(--fg);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -26,8 +33,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .scene{
-  min-height:100vh;
-  min-height:100dvh;
+  flex:1;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -55,12 +61,17 @@ body{
   display:inline-flex;
   align-items:center;
   gap:10px;
+  min-height:44px;
+  padding:6px 8px;
+  margin:-6px -8px;
   font-weight:700;
   letter-spacing:.08em;
   color:var(--heading);
   font-size:18px;
   text-decoration:none;
+  border-radius:var(--radius);
 }
+.logo:hover{background:rgba(230,237,243,.06)}
 .logo-mark{
   width:22px;height:22px;
   border-radius:6px;
@@ -76,7 +87,7 @@ body{
   background:var(--bg);
 }
 .eyebrow{
-  margin:28px 0 0;
+  margin:16px 0 0;
   font-size:12px;
   font-weight:600;
   letter-spacing:.22em;
@@ -105,6 +116,11 @@ h1{
 }
 .btn{
   appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
   border:0;
   border-radius:var(--radius);
   padding:14px 20px;
@@ -115,16 +131,17 @@ h1{
   cursor:pointer;
   transition:transform .15s ease, background-color .15s ease, border-color .15s ease;
 }
-.btn:active{transform:translateY(1px)}
+.btn:active:not(:disabled){transform:translateY(1px)}
 .btn:disabled{cursor:default;opacity:.7}
-.btn-primary{background:var(--accent);color:#1a0e08}
+.btn-primary{background:var(--accent);color:var(--btn-text)}
 .btn-primary:hover:not(:disabled){background:#ff6438}
 .btn-ghost{
   background:transparent;
   color:var(--fg);
-  border:1px solid var(--line);
+  border:1px solid var(--line-strong);
 }
-.btn-ghost:hover:not(:disabled){border-color:var(--muted)}
+.btn-ghost:hover:not(:disabled){border-color:var(--fg);background:rgba(230,237,243,.06)}
+.btn-ghost[aria-expanded="true"]{border-color:var(--accent);color:var(--heading)}
 :focus-visible{
   outline:2px solid var(--accent);
   outline-offset:2px;
@@ -145,8 +162,8 @@ h1{
 .spinner{
   display:inline-block;
   width:14px;height:14px;
-  border:2px solid rgba(26,14,8,.35);
-  border-top-color:#1a0e08;
+  border:2px solid rgba(230,237,243,.25);
+  border-top-color:var(--accent);
   border-radius:50%;
   vertical-align:-2px;
   margin-right:8px;
@@ -154,7 +171,7 @@ h1{
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 .items{
-  margin:32px 0 0;
+  margin:24px 0 0;
   padding:0;
   list-style:none;
   text-align:left;
@@ -180,8 +197,8 @@ h1{
   background:var(--accent);
 }
 .status{
-  position:absolute;
-  left:0;right:0;bottom:0;
+  flex:0 0 auto;
+  width:100%;
   padding:14px clamp(24px,6vw,64px) calc(14px + env(safe-area-inset-bottom));
   display:flex;
   align-items:center;
@@ -190,6 +207,7 @@ h1{
   font-size:13px;
   color:var(--muted);
   border-top:1px solid var(--line);
+  background:var(--bg);
 }
 .status .lamp{
   width:8px;height:8px;border-radius:50%;
@@ -199,26 +217,39 @@ h1{
 .login-form{
   margin-top:16px;
   display:grid;
-  gap:10px;
+  gap:12px;
   text-align:left;
+  background:var(--field);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
 }
 .login-form[hidden]{display:none}
+.login-form h2{
+  margin:0;
+  font-size:16px;
+  line-height:1.3;
+  color:var(--heading);
+}
+.login-form .panel{margin-top:0}
 .login-form label{
   font-size:13px;
   color:var(--muted);
   display:grid;
-  gap:4px;
+  gap:6px;
 }
 .login-form input{
   font:inherit;
-  font-size:15px;
+  font-size:16px;
+  min-height:44px;
   color:var(--fg);
-  background:var(--field);
-  border:1px solid var(--line);
+  background:var(--bg);
+  border:1px solid var(--line-strong);
   border-radius:var(--radius);
   padding:10px 12px;
 }
-.login-form input:focus-visible{outline-offset:0}
+.login-form input[aria-invalid="true"]{border-color:#ffa198}
+.login-form input:focus-visible{outline-offset:1px}
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important;animation:none !important}
 }
@@ -227,7 +258,7 @@ h1{
 <body>
 <main class="scene">
   <section class="card" aria-labelledby="headline">
-    <a class="logo" href="index.html" aria-label="2D Strike Legacy — на страницу кадров интерфейса">
+    <a class="logo" href="index.html" aria-label="2D Strike Legacy — кадры интерфейса">
       <span class="logo-mark" aria-hidden="true"></span>2D STRIKE
     </a>
     <p class="eyebrow">2D STRIKE LEGACY</p>
@@ -236,22 +267,23 @@ h1{
 
     <div class="actions">
       <button class="btn btn-primary" id="guest-btn" type="button">ИГРАТЬ ГОСТЕМ</button>
-      <button class="btn btn-ghost" id="login-toggle" type="button" aria-expanded="false" aria-controls="login-form">Вход и регистрация</button>
+      <button class="btn btn-ghost" id="login-toggle" type="button" aria-expanded="false" aria-controls="login-form">ВОЙТИ</button>
+      <button class="btn btn-ghost" id="register-toggle" type="button" aria-expanded="false" aria-controls="login-form">РЕГИСТРАЦИЯ</button>
     </div>
 
-    <form class="login-form" id="login-form" hidden novalidate>
+    <form class="login-form" id="login-form" hidden novalidate aria-labelledby="auth-title">
+      <h2 id="auth-title">Вход в аккаунт</h2>
       <label>Логин
-        <input type="text" name="login" autocomplete="username" id="login-field">
+        <input type="text" name="login" autocomplete="username" id="login-field" aria-describedby="login-error">
       </label>
       <label>Пароль
-        <input type="password" name="password" autocomplete="current-password" id="password-field">
+        <input type="password" name="password" autocomplete="current-password" id="password-field" aria-describedby="login-error">
       </label>
-      <button class="btn btn-primary" type="submit">ВОЙТИ</button>
+      <div class="panel panel-error" id="login-error" hidden role="alert">
+        <p>Введите логин и пароль — без них сетевой вход не открыть.</p>
+      </div>
+      <button class="btn btn-primary" id="auth-submit" type="submit">ВОЙТИ</button>
     </form>
-
-    <div class="panel panel-error" id="login-error" hidden role="alert">
-      <p>Введите логин и пароль — без них сетевой вход не открыть.</p>
-    </div>
 
     <div class="panel" id="connecting" hidden role="status">
       <p><span class="spinner" aria-hidden="true"></span>Подключаемся к оффлайн-меню…</p>
@@ -261,18 +293,26 @@ h1{
       <p>Вошли гостем. Оффлайн-меню доступно, статистика не сохраняется — сетевые матчи включатся после входа в аккаунт.</p>
     </div>
 
+    <div class="panel" id="auth-connecting" hidden role="status">
+      <p><span class="spinner" aria-hidden="true"></span><span id="auth-connecting-text">Проверяем логин и пароль…</span></p>
+    </div>
+
+    <div class="panel panel-success" id="auth-ok" hidden role="status">
+      <p id="auth-ok-text"></p>
+    </div>
+
     <ul class="items">
       <li><span class="dot" aria-hidden="true"></span><span><b>Гость</b> — офлайн-меню, при выходе в сеть — предложение войти или зарегистрироваться</span></li>
       <li><span class="dot" aria-hidden="true"></span><span><b>Вход и регистрация</b> по логину и паролю, прогресс и статистика сохраняются в облаке</span></li>
       <li><span class="dot" aria-hidden="true"></span><span><b>Единая тёмная сцена</b> без бокового бара: логотип, три кнопки, статус подключения внизу</span></li>
     </ul>
   </section>
-
-  <footer class="status">
-    <span class="lamp" aria-hidden="true"></span>
-    <span id="status-text">Подключение: онлайн</span>
-  </footer>
 </main>
+
+<footer class="status">
+  <span class="lamp" aria-hidden="true"></span>
+  <span id="status-text">Подключение: онлайн</span>
+</footer>
 
 <script>
 (function () {
@@ -281,14 +321,32 @@ h1{
   var guestOk = document.getElementById('guest-ok');
   var statusText = document.getElementById('status-text');
   var loginToggle = document.getElementById('login-toggle');
+  var registerToggle = document.getElementById('register-toggle');
   var loginForm = document.getElementById('login-form');
+  var authTitle = document.getElementById('auth-title');
+  var authSubmit = document.getElementById('auth-submit');
   var loginError = document.getElementById('login-error');
   var loginField = document.getElementById('login-field');
   var passwordField = document.getElementById('password-field');
-  var timer = null;
+  var authConnecting = document.getElementById('auth-connecting');
+  var authConnectingText = document.getElementById('auth-connecting-text');
+  var authOk = document.getElementById('auth-ok');
+  var authOkText = document.getElementById('auth-ok-text');
+  var mode = 'login';
+  var authTimer = null;
 
   function show(el) { el.hidden = false; }
   function hide(el) { el.hidden = true; }
+  function setInvalid(el, bad) {
+    if (bad) { el.setAttribute('aria-invalid', 'true'); }
+    else { el.removeAttribute('aria-invalid'); }
+  }
+  function submitLabel() { return mode === 'login' ? 'ВОЙТИ' : 'ЗАРЕГИСТРИРОВАТЬСЯ'; }
+  function errorText() {
+    return mode === 'login'
+      ? 'Введите логин и пароль — без них сетевой вход не открыть.'
+      : 'Введите логин и пароль — без них аккаунт не создать.';
+  }
 
   guestBtn.addEventListener('click', function () {
     guestBtn.disabled = true;
@@ -296,7 +354,7 @@ h1{
     hide(guestOk);
     show(connecting);
     statusText.textContent = 'Подключение: вход гостем…';
-    timer = setTimeout(function () {
+    setTimeout(function () {
       hide(connecting);
       show(guestOk);
       statusText.textContent = 'Подключение: гостевой режим';
@@ -305,22 +363,96 @@ h1{
     }, 900);
   });
 
-  loginToggle.addEventListener('click', function () {
-    var open = loginForm.hidden;
-    loginForm.hidden = !open;
-    loginToggle.setAttribute('aria-expanded', String(open));
-    loginToggle.textContent = open ? 'Свернуть вход' : 'Вход и регистрация';
-    if (open) { hide(loginError); loginField.focus(); }
+  function syncToggle(toggle, open) {
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  function resetAuthState() {
+    hide(loginError);
+    hide(authConnecting);
+    hide(authOk);
+    setInvalid(loginField, false);
+    setInvalid(passwordField, false);
+    if (authTimer) { clearTimeout(authTimer); authTimer = null; }
+    authSubmit.disabled = false;
+    authSubmit.textContent = submitLabel();
+  }
+  function closeForm(restoreFocus) {
+    loginForm.hidden = true;
+    syncToggle(loginToggle, false);
+    syncToggle(registerToggle, false);
+    resetAuthState();
+    if (restoreFocus) { (mode === 'register' ? registerToggle : loginToggle).focus(); }
+  }
+  function openForm(which) {
+    if (!loginForm.hidden && mode === which) { closeForm(true); return; }
+    mode = which;
+    loginForm.hidden = false;
+    syncToggle(loginToggle, mode === 'login');
+    syncToggle(registerToggle, mode === 'register');
+    authTitle.textContent = mode === 'login' ? 'Вход в аккаунт' : 'Регистрация';
+    passwordField.setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
+    loginError.querySelector('p').textContent = errorText();
+    resetAuthState();
+    loginField.focus();
+  }
+
+  loginToggle.addEventListener('click', function () { openForm('login'); });
+  registerToggle.addEventListener('click', function () { openForm('register'); });
+
+  loginForm.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeForm(true);
+    }
+  });
+
+  [loginField, passwordField].forEach(function (field) {
+    field.addEventListener('input', function () {
+      if (field.value.trim()) { setInvalid(field, false); }
+      if (!loginError.hidden && loginField.value.trim() && passwordField.value.trim()) {
+        hide(loginError);
+      }
+    });
   });
 
   loginForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!loginField.value.trim() || !passwordField.value.trim()) {
+    var login = loginField.value.trim();
+    var badLogin = !login;
+    var badPassword = !passwordField.value.trim();
+    setInvalid(loginField, badLogin);
+    setInvalid(passwordField, badPassword);
+    if (badLogin || badPassword) {
+      hide(authConnecting);
+      hide(authOk);
       show(loginError);
+      (badLogin ? loginField : passwordField).focus();
       return;
     }
     hide(loginError);
-    statusText.textContent = 'Подключение: вход как ' + loginField.value.trim() + '…';
+    hide(authOk);
+    authSubmit.disabled = true;
+    authSubmit.textContent = mode === 'login' ? 'ВХОДИМ…' : 'СОЗДАЁМ АККАУНТ…';
+    authConnectingText.textContent = mode === 'login'
+      ? 'Проверяем логин и пароль…'
+      : 'Создаём аккаунт…';
+    show(authConnecting);
+    statusText.textContent = mode === 'login'
+      ? 'Подключение: вход как ' + login + '…'
+      : 'Подключение: регистрация ' + login + '…';
+    authTimer = setTimeout(function () {
+      authTimer = null;
+      hide(authConnecting);
+      authSubmit.disabled = false;
+      authSubmit.textContent = submitLabel();
+      authOkText.textContent = mode === 'login'
+        ? 'Вы вошли как ' + login + '. Прогресс и статистика сохраняются в облаке.'
+        : 'Аккаунт ' + login + ' создан. Прогресс и статистика сохраняются в облаке.';
+      show(authOk);
+      statusText.textContent = mode === 'login'
+        ? 'Подключение: вход выполнен'
+        : 'Подключение: аккаунт создан';
+    }, 900);
   });
 })();
 </script>
