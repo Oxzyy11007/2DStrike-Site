@@ -1,146 +1,460 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2DStrike — кадры интерфейса</title>
+<html lang="ru">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>2D Strike Legacy — вход</title>
 <style>
-  :root { color-scheme: dark; }
-  body { background:#111; color:#eee; font-family:system-ui,sans-serif; margin:16px; max-width:1100px }
-  a.shot { display:block; }
-  a.shot:focus-visible { outline:2px solid #e8b64a; outline-offset:2px }
-  #viewer { position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center;
-            gap:10px; padding:16px; background:#000e; }
-  #viewer.open { display:flex }
-  #viewer img { max-width:100%; max-height:calc(100vh - 110px); height:auto; border:1px solid #333; background:#000 }
-  #viewer p { margin:0; color:#ddd; font-size:14px; text-align:center; max-width:900px }
-  #viewer button { align-self:center; background:#222; color:#eee; border:1px solid #444; border-radius:6px;
-                   padding:8px 16px; font:inherit; cursor:pointer }
-  #viewer button:hover { background:#2c2c2c }
-  #viewer button:focus-visible { outline:2px solid #e8b64a; outline-offset:2px }
-  @media (prefers-reduced-motion: no-preference) { #viewer { transition:opacity .12s ease } }
-  a.entry-link { display:inline-flex; align-items:center; min-height:44px; padding:10px 16px; background:#f2542d; color:#1a0e08;
-                 font-weight:700; text-decoration:none; border-radius:8px }
-  a.entry-link:hover { background:#ff6438 }
-  a.entry-link:focus-visible { outline:2px solid #e8b64a; outline-offset:2px }
+:root{
+  --bg:#0d1117;
+  --fg:#e6edf3;
+  --accent:#f2542d;
+  --heading:#ffffff;
+  --radius:8px;
+  --muted:#8b949e;
+  --line:#21262d;
+  --line-strong:#6e7681;
+  --field:#161b22;
+  --btn-text:#1a0e08;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.scene{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(24px,6vw,64px);
+  position:relative;
+  overflow:hidden;
+}
+/* тёмная сцена: один мягкий луч за фокусом экрана */
+.scene::before{
+  content:"";
+  position:absolute;
+  inset:auto -20% -55% -20%;
+  height:70%;
+  background:radial-gradient(ellipse at 50% 100%, rgba(242,84,45,.14), transparent 65%);
+  pointer-events:none;
+}
+.card{
+  width:100%;
+  max-width:440px;
+  position:relative;
+  text-align:center;
+}
+.logo{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  padding:6px 8px;
+  margin:-6px -8px;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--heading);
+  font-size:18px;
+  text-decoration:none;
+  border-radius:var(--radius);
+}
+.logo:hover{background:rgba(230,237,243,.06)}
+.logo-mark{
+  width:22px;height:22px;
+  border-radius:6px;
+  background:var(--accent);
+  display:inline-block;
+  position:relative;
+}
+.logo-mark::after{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border-radius:2px;
+  background:var(--bg);
+}
+.eyebrow{
+  margin:16px 0 0;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.22em;
+  color:var(--accent);
+  text-transform:uppercase;
+}
+h1{
+  margin:10px 0 0;
+  font-size:clamp(28px,6vw,40px);
+  line-height:1.15;
+  letter-spacing:-.01em;
+  color:var(--heading);
+  font-weight:800;
+}
+.lede{
+  margin:14px auto 0;
+  max-width:40ch;
+  color:var(--muted);
+  font-size:15px;
+}
+.actions{
+  margin-top:28px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.btn{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
+  border:0;
+  border-radius:var(--radius);
+  padding:14px 20px;
+  font:inherit;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.06em;
+  cursor:pointer;
+  transition:transform .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{cursor:default;opacity:.7}
+.btn-primary{background:var(--accent);color:var(--btn-text)}
+.btn-primary:hover:not(:disabled){background:#ff6438}
+.btn-ghost{
+  background:transparent;
+  color:var(--fg);
+  border:1px solid var(--line-strong);
+}
+.btn-ghost:hover:not(:disabled){border-color:var(--fg);background:rgba(230,237,243,.06)}
+.btn-ghost[aria-expanded="true"]{border-color:var(--accent);color:var(--heading)}
+:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+.panel{
+  margin-top:16px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--field);
+  padding:14px 16px;
+  font-size:14px;
+  text-align:left;
+}
+.panel[hidden]{display:none}
+.panel-error{border-color:#7d2e1c;color:#ffa198}
+.panel-success{border-color:#2e5d34;color:#7ee287}
+.panel p{margin:0}
+.spinner{
+  display:inline-block;
+  width:14px;height:14px;
+  border:2px solid rgba(230,237,243,.25);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  vertical-align:-2px;
+  margin-right:8px;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.items{
+  margin:24px 0 0;
+  padding:0;
+  list-style:none;
+  text-align:left;
+  display:grid;
+  gap:10px;
+}
+.items li{
+  display:flex;
+  gap:12px;
+  font-size:14px;
+  color:var(--muted);
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:rgba(22,27,34,.6);
+}
+.items b{color:var(--fg);font-weight:600}
+.items .dot{
+  flex:0 0 auto;
+  width:8px;height:8px;
+  margin-top:6px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.status{
+  flex:0 0 auto;
+  width:100%;
+  padding:14px clamp(24px,6vw,64px) calc(14px + env(safe-area-inset-bottom));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:13px;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+  background:var(--bg);
+}
+.status .lamp{
+  width:8px;height:8px;border-radius:50%;
+  background:#3fb950;
+  box-shadow:0 0 6px rgba(63,185,80,.8);
+}
+.login-form{
+  margin-top:16px;
+  display:grid;
+  gap:12px;
+  text-align:left;
+  background:var(--field);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+}
+.login-form[hidden]{display:none}
+.login-form h2{
+  margin:0;
+  font-size:16px;
+  line-height:1.3;
+  color:var(--heading);
+}
+.login-form .panel{margin-top:0}
+.login-form label{
+  font-size:13px;
+  color:var(--muted);
+  display:grid;
+  gap:6px;
+}
+.login-form input{
+  font:inherit;
+  font-size:16px;
+  min-height:44px;
+  color:var(--fg);
+  background:var(--bg);
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius);
+  padding:10px 12px;
+}
+.login-form input[aria-invalid="true"]{border-color:#ffa198}
+.login-form input:focus-visible{outline-offset:1px}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
 </style>
 </head>
 <body>
-<main>
-<h1 style="font-size:22px;margin:0 0 4px">Кадры интерфейса: кик-воут и меню паузы</h1>
-<p style="color:#999;font-size:14px;margin:0 0 20px">
-  Кадры сняты самим движком Godot 4.7.2 (.NET) под виртуальным дисплеем на софтверном Vulkan (lavapipe), 1280×720.
-  Состояния панели подавались в неё напрямую, без живого матча. Нажми на кадр, чтобы открыть в полном размере.
-</p>
-<p style="margin:0 0 24px">
-  <a class="entry-link" href="entry.html">Экран входа «Сцена перед боем»</a>
-</p>
+<main class="scene">
+  <section class="card" aria-labelledby="headline">
+    <a class="logo" href="gallery.html" aria-label="2D Strike Legacy — кадры интерфейса">
+      <span class="logo-mark" aria-hidden="true"></span>2D STRIKE
+    </a>
+    <p class="eyebrow">2D STRIKE LEGACY</p>
+    <h1 id="headline">Один тап до первого раунда</h1>
+    <p class="lede">Играйте гостем без интернета или войдите в аккаунт, чтобы сохранять прогресс и играть по сети. Аккаунт понадобится только для сетевых матчей.</p>
 
-<h2 style="font-size:18px;color:#e8b64a;margin:28px 0 4px">Панель голосования за кик</h2>
-<h3 style="font-size:16px;color:#bbb;margin:16px 0 8px">1. Список игроков</h3>
-<figure style="margin:0">
-  <a href="shots/vote_1_players.png" aria-label="Список игроков для голосования за кик"><img src="shots/vote_1_players.png" width="1280" height="720" alt="Список игроков для голосования за кик" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Кого исключаем: кандидаты, пустой ник показывается как «Игрок 5»</figcaption>
-</figure>
+    <div class="actions">
+      <button class="btn btn-primary" id="guest-btn" type="button">ИГРАТЬ ГОСТЕМ</button>
+      <button class="btn btn-ghost" id="login-toggle" type="button" aria-expanded="false" aria-controls="login-form">ВОЙТИ</button>
+      <button class="btn btn-ghost" id="register-toggle" type="button" aria-expanded="false" aria-controls="login-form">РЕГИСТРАЦИЯ</button>
+    </div>
 
-<h3 style="font-size:16px;color:#bbb;margin:16px 0 8px">2. Выбор причины</h3>
-<figure style="margin:0">
-  <a href="shots/vote_2_reasons.png" aria-label="Выбор причины кика"><img src="shots/vote_2_reasons.png" width="1280" height="720" alt="Выбор причины кика" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Шесть причин; сервер проверит её по своим логам</figcaption>
-</figure>
+    <form class="login-form" id="login-form" hidden novalidate aria-labelledby="auth-title">
+      <h2 id="auth-title">Вход в аккаунт</h2>
+      <label>Логин
+        <input type="text" name="login" autocomplete="username" id="login-field" aria-describedby="login-error">
+      </label>
+      <label>Пароль
+        <input type="password" name="password" autocomplete="current-password" id="password-field" aria-describedby="login-error">
+      </label>
+      <div class="panel panel-error" id="login-error" hidden role="alert">
+        <p>Введите логин и пароль — без них сетевой вход не открыть.</p>
+      </div>
+      <button class="btn btn-primary" id="auth-submit" type="submit">ВОЙТИ</button>
+    </form>
 
-<h3 style="font-size:16px;color:#bbb;margin:16px 0 8px">3. Идёт голосование</h3>
-<figure style="margin:0">
-  <a href="shots/vote_3_running.png" aria-label="Идущее голосование: счёт и таймер"><img src="shots/vote_3_running.png" width="1280" height="720" alt="Идущее голосование: счёт и таймер" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Счёт, окно 27 из 30 секунд, кнопки ЗА/ПРОТИВ; список причин убран</figcaption>
-</figure>
+    <div class="panel" id="connecting" hidden role="status">
+      <p><span class="spinner" aria-hidden="true"></span>Подключаемся к оффлайн-меню…</p>
+    </div>
 
-<h3 style="font-size:16px;color:#bbb;margin:16px 0 8px">4. Кулдаун</h3>
-<figure style="margin:0">
-  <a href="shots/vote_4_cooldown.png" aria-label="Кулдаун до следующего голосования"><img src="shots/vote_4_cooldown.png" width="1280" height="720" alt="Кулдаун до следующего голосования" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Обратный отсчёт до следующего голосования — 174 секунды</figcaption>
-</figure>
-<h2 style="font-size:20px;color:#e8b64a;margin:36px 0 4px">Меню паузы — до и после</h2>
-<p style="color:#999;font-size:14px;margin:0 0 8px">Esc во время матча. Те же кадры из движка, до правки и после.</p>
+    <div class="panel panel-success" id="guest-ok" hidden role="status">
+      <p>Вошли гостем. Оффлайн-меню доступно, статистика не сохраняется — сетевые матчи включатся после входа в аккаунт.</p>
+    </div>
 
-<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Было</h3>
-<figure style="margin:0">
-  <a href="shots/pause_before.png" aria-label="Меню паузы до переделки"><img src="shots/pause_before.png" width="1280" height="720" alt="Меню паузы до переделки: серые кнопки движка, разнобой в регистре" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Кнопки по умолчанию, белая рамка фокуса, подписи в разном регистре</figcaption>
-</figure>
+    <div class="panel" id="auth-connecting" hidden role="status">
+      <p><span class="spinner" aria-hidden="true"></span><span id="auth-connecting-text">Проверяем логин и пароль…</span></p>
+    </div>
 
-<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Стало: рельс как в главном меню</h3>
-<figure style="margin:0">
-  <a href="shots/pause_rail.png" aria-label="Меню паузы: иконочный рельс слева, зона действий справа"><img src="shots/pause_rail.png" width="1280" height="720" alt="Меню паузы: слева иконочный рельс с золотой полоской у активного пункта, справа карточка действий" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Слева — тот же иконочный рельс, что в главном меню (те же плитки, 28 px иконки, золотая полоска у активного пункта). Справа — карточка действий, приглушённый матч виден вокруг</figcaption>
-</figure>
+    <div class="panel panel-success" id="auth-ok" hidden role="status">
+      <p id="auth-ok-text"></p>
+    </div>
 
-<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Другой пункт рельса: смена стороны</h3>
-<figure style="margin:0">
-  <a href="shots/pause_rail_team.png" aria-label="Меню паузы: выбран пункт «Смена стороны»"><img src="shots/pause_rail_team.png" width="1280" height="720" alt="Меню паузы: выбран пункт смены стороны, справа кнопка «Сменить сторону»" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Плитка выбранного пункта получает золотую полоску, справа меняется заголовок, пояснение и кнопка</figcaption>
-</figure>
-
-<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Голосование поверх паузы</h3>
-<figure style="margin:0">
-  <a href="shots/pause_rail_vote.png" aria-label="Голосование за кик"><img src="shots/pause_rail_vote.png" width="1280" height="720" alt="Панель голосования за кик поверх приглушённого матча" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Пункт «Голосование» открывает панель кика поверх паузы; после закрытия возвращается окно «ПАУЗА»</figcaption>
-</figure>
-
-<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Маленькое окно, 960×540</h3>
-<figure style="margin:0">
-  <a href="shots/pause_rail_small.png" aria-label="Меню паузы в окне 960 на 540"><img src="shots/pause_rail_small.png" width="960" height="540" alt="Меню паузы в окне 960 на 540: рельс и карточка целиком влезают" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Рельс, заголовок с кнопкой-стрелкой и карточка влезают целиком, ничего не обрезано</figcaption>
-</figure>
-<h2 style="font-size:20px;color:#e8b64a;margin:36px 0 4px">Главное меню</h2>
-<p style="color:#999;font-size:14px;margin:0 0 8px">Экран загрузки и само меню, как их видит игрок сейчас.</p>
-<figure style="margin:0">
-  <a href="shots/menu_loading.png" aria-label="Экран загрузки"><img src="shots/menu_loading.png" width="1280" height="720" alt="Экран загрузки: логотип и полоса прогресса" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Загрузка: логотип, полоса, процент и совет</figcaption>
-</figure>
-<h3 style="font-size:16px;color:#bbb;margin:20px 0 8px">Меню</h3>
-<figure style="margin:0">
-  <a href="shots/main_menu.png" aria-label="Главное меню"><img src="shots/main_menu.png" width="1280" height="720" alt="Главное меню: боковые иконки, карточка профиля, кнопка ИГРАТЬ" style="width:100%;height:auto;border:1px solid #333"></a>
-  <figcaption style="color:#bbb;font-size:13px;margin-top:6px">Слева иконки разделов, сверху карточка профиля, справа снизу «ИГРАТЬ»</figcaption>
-</figure>
+    <ul class="items">
+      <li><span class="dot" aria-hidden="true"></span><span><b>Гость</b> — офлайн-меню, при выходе в сеть — предложение войти или зарегистрироваться</span></li>
+      <li><span class="dot" aria-hidden="true"></span><span><b>Вход и регистрация</b> по логину и паролю, прогресс и статистика сохраняются в облаке</span></li>
+      <li><span class="dot" aria-hidden="true"></span><span><b>Единая тёмная сцена</b> без бокового бара: логотип, три кнопки, статус подключения внизу</span></li>
+    </ul>
+  </section>
 </main>
-<div id="viewer" role="dialog" aria-modal="true" aria-label="Просмотр кадра">
-  <img id="viewer-img" alt="">
-  <p id="viewer-caption"></p>
-  <button type="button" id="viewer-close">Закрыть</button>
-</div>
+
+<footer class="status">
+  <span class="lamp" aria-hidden="true"></span>
+  <span id="status-text">Подключение: онлайн</span>
+</footer>
+
 <script>
 (function () {
-  var viewer = document.getElementById('viewer');
-  var img = document.getElementById('viewer-img');
-  var caption = document.getElementById('viewer-caption');
-  var close = document.getElementById('viewer-close');
-  var lastFocus = null;
+  var guestBtn = document.getElementById('guest-btn');
+  var connecting = document.getElementById('connecting');
+  var guestOk = document.getElementById('guest-ok');
+  var statusText = document.getElementById('status-text');
+  var loginToggle = document.getElementById('login-toggle');
+  var registerToggle = document.getElementById('register-toggle');
+  var loginForm = document.getElementById('login-form');
+  var authTitle = document.getElementById('auth-title');
+  var authSubmit = document.getElementById('auth-submit');
+  var loginError = document.getElementById('login-error');
+  var loginField = document.getElementById('login-field');
+  var passwordField = document.getElementById('password-field');
+  var authConnecting = document.getElementById('auth-connecting');
+  var authConnectingText = document.getElementById('auth-connecting-text');
+  var authOk = document.getElementById('auth-ok');
+  var authOkText = document.getElementById('auth-ok-text');
+  var mode = 'login';
+  var authTimer = null;
 
-  document.querySelectorAll('a[href^="shots/"]').forEach(function (link) {
-    link.classList.add('shot');
-    link.addEventListener('click', function (event) {
-      event.preventDefault();
-      var shot = link.querySelector('img');
-      lastFocus = link;
-      img.src = link.getAttribute('href');
-      img.alt = shot ? shot.alt : '';
-      caption.textContent = link.getAttribute('aria-label') || img.alt;
-      viewer.classList.add('open');
-      close.focus();
+  function show(el) { el.hidden = false; }
+  function hide(el) { el.hidden = true; }
+  function setInvalid(el, bad) {
+    if (bad) { el.setAttribute('aria-invalid', 'true'); }
+    else { el.removeAttribute('aria-invalid'); }
+  }
+  function submitLabel() { return mode === 'login' ? 'ВОЙТИ' : 'ЗАРЕГИСТРИРОВАТЬСЯ'; }
+  function errorText() {
+    return mode === 'login'
+      ? 'Введите логин и пароль — без них сетевой вход не открыть.'
+      : 'Введите логин и пароль — без них аккаунт не создать.';
+  }
+
+  guestBtn.addEventListener('click', function () {
+    guestBtn.disabled = true;
+    guestBtn.textContent = 'ПОДКЛЮЧЕНИЕ…';
+    hide(guestOk);
+    show(connecting);
+    statusText.textContent = 'Подключение: вход гостем…';
+    setTimeout(function () {
+      hide(connecting);
+      show(guestOk);
+      statusText.textContent = 'Подключение: гостевой режим';
+      guestBtn.disabled = false;
+      guestBtn.textContent = 'ИГРАТЬ ГОСТЕМ';
+    }, 900);
+  });
+
+  function syncToggle(toggle, open) {
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  function resetAuthState() {
+    hide(loginError);
+    hide(authConnecting);
+    hide(authOk);
+    setInvalid(loginField, false);
+    setInvalid(passwordField, false);
+    if (authTimer) { clearTimeout(authTimer); authTimer = null; }
+    authSubmit.disabled = false;
+    authSubmit.textContent = submitLabel();
+  }
+  function closeForm(restoreFocus) {
+    loginForm.hidden = true;
+    syncToggle(loginToggle, false);
+    syncToggle(registerToggle, false);
+    resetAuthState();
+    if (restoreFocus) { (mode === 'register' ? registerToggle : loginToggle).focus(); }
+  }
+  function openForm(which) {
+    if (!loginForm.hidden && mode === which) { closeForm(true); return; }
+    mode = which;
+    loginForm.hidden = false;
+    syncToggle(loginToggle, mode === 'login');
+    syncToggle(registerToggle, mode === 'register');
+    authTitle.textContent = mode === 'login' ? 'Вход в аккаунт' : 'Регистрация';
+    passwordField.setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
+    loginError.querySelector('p').textContent = errorText();
+    resetAuthState();
+    loginField.focus();
+  }
+
+  loginToggle.addEventListener('click', function () { openForm('login'); });
+  registerToggle.addEventListener('click', function () { openForm('register'); });
+
+  loginForm.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeForm(true);
+    }
+  });
+
+  [loginField, passwordField].forEach(function (field) {
+    field.addEventListener('input', function () {
+      if (field.value.trim()) { setInvalid(field, false); }
+      if (!loginError.hidden && loginField.value.trim() && passwordField.value.trim()) {
+        hide(loginError);
+      }
     });
   });
 
-  function hide() {
-    viewer.classList.remove('open');
-    img.removeAttribute('src');
-    if (lastFocus) { lastFocus.focus(); }
-  }
-
-  close.addEventListener('click', hide);
-  viewer.addEventListener('click', function (event) { if (event.target === viewer) { hide(); } });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && viewer.classList.contains('open')) { hide(); }
+  loginForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var login = loginField.value.trim();
+    var badLogin = !login;
+    var badPassword = !passwordField.value.trim();
+    setInvalid(loginField, badLogin);
+    setInvalid(passwordField, badPassword);
+    if (badLogin || badPassword) {
+      hide(authConnecting);
+      hide(authOk);
+      show(loginError);
+      (badLogin ? loginField : passwordField).focus();
+      return;
+    }
+    hide(loginError);
+    hide(authOk);
+    authSubmit.disabled = true;
+    authSubmit.textContent = mode === 'login' ? 'ВХОДИМ…' : 'СОЗДАЁМ АККАУНТ…';
+    authConnectingText.textContent = mode === 'login'
+      ? 'Проверяем логин и пароль…'
+      : 'Создаём аккаунт…';
+    show(authConnecting);
+    statusText.textContent = mode === 'login'
+      ? 'Подключение: вход как ' + login + '…'
+      : 'Подключение: регистрация ' + login + '…';
+    authTimer = setTimeout(function () {
+      authTimer = null;
+      hide(authConnecting);
+      authSubmit.disabled = false;
+      authSubmit.textContent = submitLabel();
+      authOkText.textContent = mode === 'login'
+        ? 'Вы вошли как ' + login + '. Прогресс и статистика сохраняются в облаке.'
+        : 'Аккаунт ' + login + ' создан. Прогресс и статистика сохраняются в облаке.';
+      show(authOk);
+      statusText.textContent = mode === 'login'
+        ? 'Подключение: вход выполнен'
+        : 'Подключение: аккаунт создан';
+    }, 900);
   });
 })();
 </script>
-</body></html>
+</body>
+</html>
