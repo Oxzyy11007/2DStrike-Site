@@ -33,8 +33,8 @@
     <div class="wrap top-row">
       <div class="brand"><span class="brand-mark">2D STRIKE</span></div>
       <nav>
-        <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike.apk">APK</a>
-        <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-Windows-x64.zip">Windows</a>
+        <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike.apk?v=20261225">APK</a>
+        <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-Windows-x64.zip?v=20261225">Windows</a>
       </nav>
     </div>
   </header>
@@ -44,9 +44,9 @@
       <h1>Скачать 2D Strike</h1>
       <p class="lead">Android (APK) и Windows (x64). Универсальный APK подходит любому телефону, отдельные сборки arm64 и armv7 — меньше по размеру.</p>
       <div class="downloads">
-        <a class="btn" id="apk-main" href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike.apk">Скачать APK · 115 МБ</a>
-        <a class="btn secondary" id="exe-main" href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-Windows-x64.zip">Скачать для Windows · 90 МБ</a>
-        <p class="note" id="apk-note">Универсальная сборка под Android (arm64 + armv7) — подходит любому телефону. <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-arm64.apk">arm64 · 67 МБ</a> · <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-armv7.apk">armv7 (32 бита) · 71 МБ</a> · Windows: распаковать архив и запустить «2D Strike.exe»</p>
+        <a class="btn" id="apk-main" href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike.apk?v=20261225">Скачать APK · 115 МБ</a>
+        <a class="btn secondary" id="exe-main" href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-Windows-x64.zip?v=20261225">Скачать для Windows · 90 МБ</a>
+        <p class="note" id="apk-note">Универсальная сборка под Android (arm64 + armv7) — подходит любому телефону. <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-arm64.apk?v=20261225">arm64 · 67 МБ</a> · <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-armv7.apk?v=20261225">armv7 (32 бита) · 71 МБ</a> · Windows: распаковать архив и запустить «2D Strike.exe»</p>
       </div>
     </section>
   </main>
@@ -64,11 +64,11 @@
     navigator.userAgentData.getHighEntropyValues(["architecture", "bitness"]).then(function (v) {
       if (v.architecture !== "arm") return;
       if (v.bitness === "32") {
-        btn.href = base + "2DStrike-armv7.apk";
+        btn.href = base + "2DStrike-armv7.apk" + "?v=20261225";
         btn.textContent = "Скачать APK · 70 МБ";
         note.textContent = "Для вашего телефона выбрана версия armv7 (32 бита).";
       } else if (v.bitness === "64") {
-        btn.href = base + "2DStrike-arm64.apk";
+        btn.href = base + "2DStrike-arm64.apk" + "?v=20261225";
         btn.textContent = "Скачать APK · 67 МБ";
         note.textContent = "Для вашего телефона выбрана версия arm64 (64 бита).";
       }
