@@ -1,460 +1,79 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d1117">
-<title>2D Strike Legacy — вход</title>
-<style>
-:root{
-  --bg:#0d1117;
-  --fg:#e6edf3;
-  --accent:#f2542d;
-  --heading:#ffffff;
-  --radius:8px;
-  --muted:#8b949e;
-  --line:#21262d;
-  --line-strong:#6e7681;
-  --field:#161b22;
-  --btn-text:#1a0e08;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  min-height:100dvh;
-  display:flex;
-  flex-direction:column;
-  background:var(--bg);
-  color:var(--fg);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-}
-.scene{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:clamp(24px,6vw,64px);
-  position:relative;
-  overflow:hidden;
-}
-/* тёмная сцена: один мягкий луч за фокусом экрана */
-.scene::before{
-  content:"";
-  position:absolute;
-  inset:auto -20% -55% -20%;
-  height:70%;
-  background:radial-gradient(ellipse at 50% 100%, rgba(242,84,45,.14), transparent 65%);
-  pointer-events:none;
-}
-.card{
-  width:100%;
-  max-width:440px;
-  position:relative;
-  text-align:center;
-}
-.logo{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  min-height:44px;
-  padding:6px 8px;
-  margin:-6px -8px;
-  font-weight:700;
-  letter-spacing:.08em;
-  color:var(--heading);
-  font-size:18px;
-  text-decoration:none;
-  border-radius:var(--radius);
-}
-.logo:hover{background:rgba(230,237,243,.06)}
-.logo-mark{
-  width:22px;height:22px;
-  border-radius:6px;
-  background:var(--accent);
-  display:inline-block;
-  position:relative;
-}
-.logo-mark::after{
-  content:"";
-  position:absolute;
-  inset:6px;
-  border-radius:2px;
-  background:var(--bg);
-}
-.eyebrow{
-  margin:16px 0 0;
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:.22em;
-  color:var(--accent);
-  text-transform:uppercase;
-}
-h1{
-  margin:10px 0 0;
-  font-size:clamp(28px,6vw,40px);
-  line-height:1.15;
-  letter-spacing:-.01em;
-  color:var(--heading);
-  font-weight:800;
-}
-.lede{
-  margin:14px auto 0;
-  max-width:40ch;
-  color:var(--muted);
-  font-size:15px;
-}
-.actions{
-  margin-top:28px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.btn{
-  appearance:none;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  min-height:48px;
-  border:0;
-  border-radius:var(--radius);
-  padding:14px 20px;
-  font:inherit;
-  font-size:15px;
-  font-weight:700;
-  letter-spacing:.06em;
-  cursor:pointer;
-  transition:transform .15s ease, background-color .15s ease, border-color .15s ease;
-}
-.btn:active:not(:disabled){transform:translateY(1px)}
-.btn:disabled{cursor:default;opacity:.7}
-.btn-primary{background:var(--accent);color:var(--btn-text)}
-.btn-primary:hover:not(:disabled){background:#ff6438}
-.btn-ghost{
-  background:transparent;
-  color:var(--fg);
-  border:1px solid var(--line-strong);
-}
-.btn-ghost:hover:not(:disabled){border-color:var(--fg);background:rgba(230,237,243,.06)}
-.btn-ghost[aria-expanded="true"]{border-color:var(--accent);color:var(--heading)}
-:focus-visible{
-  outline:2px solid var(--accent);
-  outline-offset:2px;
-}
-.panel{
-  margin-top:16px;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  background:var(--field);
-  padding:14px 16px;
-  font-size:14px;
-  text-align:left;
-}
-.panel[hidden]{display:none}
-.panel-error{border-color:#7d2e1c;color:#ffa198}
-.panel-success{border-color:#2e5d34;color:#7ee287}
-.panel p{margin:0}
-.spinner{
-  display:inline-block;
-  width:14px;height:14px;
-  border:2px solid rgba(230,237,243,.25);
-  border-top-color:var(--accent);
-  border-radius:50%;
-  vertical-align:-2px;
-  margin-right:8px;
-  animation:spin .8s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.items{
-  margin:24px 0 0;
-  padding:0;
-  list-style:none;
-  text-align:left;
-  display:grid;
-  gap:10px;
-}
-.items li{
-  display:flex;
-  gap:12px;
-  font-size:14px;
-  color:var(--muted);
-  padding:12px 14px;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  background:rgba(22,27,34,.6);
-}
-.items b{color:var(--fg);font-weight:600}
-.items .dot{
-  flex:0 0 auto;
-  width:8px;height:8px;
-  margin-top:6px;
-  border-radius:50%;
-  background:var(--accent);
-}
-.status{
-  flex:0 0 auto;
-  width:100%;
-  padding:14px clamp(24px,6vw,64px) calc(14px + env(safe-area-inset-bottom));
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  font-size:13px;
-  color:var(--muted);
-  border-top:1px solid var(--line);
-  background:var(--bg);
-}
-.status .lamp{
-  width:8px;height:8px;border-radius:50%;
-  background:#3fb950;
-  box-shadow:0 0 6px rgba(63,185,80,.8);
-}
-.login-form{
-  margin-top:16px;
-  display:grid;
-  gap:12px;
-  text-align:left;
-  background:var(--field);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:16px;
-}
-.login-form[hidden]{display:none}
-.login-form h2{
-  margin:0;
-  font-size:16px;
-  line-height:1.3;
-  color:var(--heading);
-}
-.login-form .panel{margin-top:0}
-.login-form label{
-  font-size:13px;
-  color:var(--muted);
-  display:grid;
-  gap:6px;
-}
-.login-form input{
-  font:inherit;
-  font-size:16px;
-  min-height:44px;
-  color:var(--fg);
-  background:var(--bg);
-  border:1px solid var(--line-strong);
-  border-radius:var(--radius);
-  padding:10px 12px;
-}
-.login-form input[aria-invalid="true"]{border-color:#ffa198}
-.login-form input:focus-visible{outline-offset:1px}
-@media (prefers-reduced-motion: reduce){
-  *{transition:none !important;animation:none !important}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2D Strike — скачать</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10140f; --panel:#171d16; --text:#eef3ea; --muted:#a9b3a4; --accent:#e8b64a; --accent-ink:#1a1206; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Roboto Condensed", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header.top { border-bottom: 1px solid #2a3328; padding: 16px 0; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand-mark { font-weight: 800; letter-spacing: .06em; font-size: 20px; color: var(--accent); }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    nav a:hover { color: var(--text); }
+    main { padding: 48px 0 56px; }
+    h1 { font-size: clamp(28px, 5vw, 44px); margin: 0 0 12px; }
+    .lead { color: var(--muted); margin: 0 0 28px; max-width: 620px; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: start; }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 17px; text-decoration: none; background: var(--accent); color: var(--accent-ink); }
+    a.btn:hover { background: #f4c862; }
+    a.btn.secondary { background: var(--panel); color: var(--text); border: 1px solid #364134; }
+    a.btn.secondary:hover { background: #222b20; }
+    .note { flex-basis: 100%; color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+    .note a { color: var(--accent); }
+    footer { border-top: 1px solid #2a3328; padding: 20px 0; color: var(--muted); font-size: 14px; }
+  </style>
 </head>
 <body>
-<main class="scene">
-  <section class="card" aria-labelledby="headline">
-    <a class="logo" href="gallery.html" aria-label="2D Strike Legacy — кадры интерфейса">
-      <span class="logo-mark" aria-hidden="true"></span>2D STRIKE
-    </a>
-    <p class="eyebrow">2D STRIKE LEGACY</p>
-    <h1 id="headline">Один тап до первого раунда</h1>
-    <p class="lede">Играйте гостем без интернета или войдите в аккаунт, чтобы сохранять прогресс и играть по сети. Аккаунт понадобится только для сетевых матчей.</p>
-
-    <div class="actions">
-      <button class="btn btn-primary" id="guest-btn" type="button">ИГРАТЬ ГОСТЕМ</button>
-      <button class="btn btn-ghost" id="login-toggle" type="button" aria-expanded="false" aria-controls="login-form">ВОЙТИ</button>
-      <button class="btn btn-ghost" id="register-toggle" type="button" aria-expanded="false" aria-controls="login-form">РЕГИСТРАЦИЯ</button>
+  <header class="top">
+    <div class="wrap top-row">
+      <div class="brand"><span class="brand-mark">2D STRIKE</span></div>
+      <nav>
+        <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike.apk">APK</a>
+        <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-Windows-x64.zip">Windows</a>
+      </nav>
     </div>
+  </header>
 
-    <form class="login-form" id="login-form" hidden novalidate aria-labelledby="auth-title">
-      <h2 id="auth-title">Вход в аккаунт</h2>
-      <label>Логин
-        <input type="text" name="login" autocomplete="username" id="login-field" aria-describedby="login-error">
-      </label>
-      <label>Пароль
-        <input type="password" name="password" autocomplete="current-password" id="password-field" aria-describedby="login-error">
-      </label>
-      <div class="panel panel-error" id="login-error" hidden role="alert">
-        <p>Введите логин и пароль — без них сетевой вход не открыть.</p>
+  <main>
+    <section class="wrap">
+      <h1>Скачать 2D Strike</h1>
+      <p class="lead">Android (APK) и Windows (x64). Универсальный APK подходит любому телефону, отдельные сборки arm64 и armv7 — меньше по размеру.</p>
+      <div class="downloads">
+        <a class="btn" id="apk-main" href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike.apk">Скачать APK · 115 МБ</a>
+        <a class="btn secondary" id="exe-main" href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-Windows-x64.zip">Скачать для Windows · 90 МБ</a>
+        <p class="note" id="apk-note">Универсальная сборка под Android (arm64 + armv7) — подходит любому телефону. <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-arm64.apk">arm64 · 67 МБ</a> · <a href="https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/2DStrike-armv7.apk">armv7 (32 бита) · 71 МБ</a> · Windows: распаковать архив и запустить «2D Strike.exe»</p>
       </div>
-      <button class="btn btn-primary" id="auth-submit" type="submit">ВОЙТИ</button>
-    </form>
+    </section>
+  </main>
 
-    <div class="panel" id="connecting" hidden role="status">
-      <p><span class="spinner" aria-hidden="true"></span>Подключаемся к оффлайн-меню…</p>
-    </div>
+  <footer>
+    <div class="wrap">2D Strike · Godot 4.7 C#</div>
+  </footer>
 
-    <div class="panel panel-success" id="guest-ok" hidden role="status">
-      <p>Вошли гостем. Оффлайн-меню доступно, статистика не сохраняется — сетевые матчи включатся после входа в аккаунт.</p>
-    </div>
-
-    <div class="panel" id="auth-connecting" hidden role="status">
-      <p><span class="spinner" aria-hidden="true"></span><span id="auth-connecting-text">Проверяем логин и пароль…</span></p>
-    </div>
-
-    <div class="panel panel-success" id="auth-ok" hidden role="status">
-      <p id="auth-ok-text"></p>
-    </div>
-
-    <ul class="items">
-      <li><span class="dot" aria-hidden="true"></span><span><b>Гость</b> — офлайн-меню, при выходе в сеть — предложение войти или зарегистрироваться</span></li>
-      <li><span class="dot" aria-hidden="true"></span><span><b>Вход и регистрация</b> по логину и паролю, прогресс и статистика сохраняются в облаке</span></li>
-      <li><span class="dot" aria-hidden="true"></span><span><b>Единая тёмная сцена</b> без бокового бара: логотип, три кнопки, статус подключения внизу</span></li>
-    </ul>
-  </section>
-</main>
-
-<footer class="status">
-  <span class="lamp" aria-hidden="true"></span>
-  <span id="status-text">Подключение: онлайн</span>
-</footer>
-
-<script>
-(function () {
-  var guestBtn = document.getElementById('guest-btn');
-  var connecting = document.getElementById('connecting');
-  var guestOk = document.getElementById('guest-ok');
-  var statusText = document.getElementById('status-text');
-  var loginToggle = document.getElementById('login-toggle');
-  var registerToggle = document.getElementById('register-toggle');
-  var loginForm = document.getElementById('login-form');
-  var authTitle = document.getElementById('auth-title');
-  var authSubmit = document.getElementById('auth-submit');
-  var loginError = document.getElementById('login-error');
-  var loginField = document.getElementById('login-field');
-  var passwordField = document.getElementById('password-field');
-  var authConnecting = document.getElementById('auth-connecting');
-  var authConnectingText = document.getElementById('auth-connecting-text');
-  var authOk = document.getElementById('auth-ok');
-  var authOkText = document.getElementById('auth-ok-text');
-  var mode = 'login';
-  var authTimer = null;
-
-  function show(el) { el.hidden = false; }
-  function hide(el) { el.hidden = true; }
-  function setInvalid(el, bad) {
-    if (bad) { el.setAttribute('aria-invalid', 'true'); }
-    else { el.removeAttribute('aria-invalid'); }
-  }
-  function submitLabel() { return mode === 'login' ? 'ВОЙТИ' : 'ЗАРЕГИСТРИРОВАТЬСЯ'; }
-  function errorText() {
-    return mode === 'login'
-      ? 'Введите логин и пароль — без них сетевой вход не открыть.'
-      : 'Введите логин и пароль — без них аккаунт не создать.';
-  }
-
-  guestBtn.addEventListener('click', function () {
-    guestBtn.disabled = true;
-    guestBtn.textContent = 'ПОДКЛЮЧЕНИЕ…';
-    hide(guestOk);
-    show(connecting);
-    statusText.textContent = 'Подключение: вход гостем…';
-    setTimeout(function () {
-      hide(connecting);
-      show(guestOk);
-      statusText.textContent = 'Подключение: гостевой режим';
-      guestBtn.disabled = false;
-      guestBtn.textContent = 'ИГРАТЬ ГОСТЕМ';
-    }, 900);
-  });
-
-  function syncToggle(toggle, open) {
-    toggle.setAttribute('aria-expanded', String(open));
-  }
-  function resetAuthState() {
-    hide(loginError);
-    hide(authConnecting);
-    hide(authOk);
-    setInvalid(loginField, false);
-    setInvalid(passwordField, false);
-    if (authTimer) { clearTimeout(authTimer); authTimer = null; }
-    authSubmit.disabled = false;
-    authSubmit.textContent = submitLabel();
-  }
-  function closeForm(restoreFocus) {
-    loginForm.hidden = true;
-    syncToggle(loginToggle, false);
-    syncToggle(registerToggle, false);
-    resetAuthState();
-    if (restoreFocus) { (mode === 'register' ? registerToggle : loginToggle).focus(); }
-  }
-  function openForm(which) {
-    if (!loginForm.hidden && mode === which) { closeForm(true); return; }
-    mode = which;
-    loginForm.hidden = false;
-    syncToggle(loginToggle, mode === 'login');
-    syncToggle(registerToggle, mode === 'register');
-    authTitle.textContent = mode === 'login' ? 'Вход в аккаунт' : 'Регистрация';
-    passwordField.setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
-    loginError.querySelector('p').textContent = errorText();
-    resetAuthState();
-    loginField.focus();
-  }
-
-  loginToggle.addEventListener('click', function () { openForm('login'); });
-  registerToggle.addEventListener('click', function () { openForm('register'); });
-
-  loginForm.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeForm(true);
-    }
-  });
-
-  [loginField, passwordField].forEach(function (field) {
-    field.addEventListener('input', function () {
-      if (field.value.trim()) { setInvalid(field, false); }
-      if (!loginError.hidden && loginField.value.trim() && passwordField.value.trim()) {
-        hide(loginError);
+  <script>
+  (function () {
+    var base = "https://github.com/Oxzyy11007/2DStrike-Site/releases/download/v2026.12.23-apk/";
+    var btn = document.getElementById("apk-main");
+    var note = document.getElementById("apk-note");
+    if (!btn || !navigator.userAgentData || !navigator.userAgentData.getHighEntropyValues) return;
+    navigator.userAgentData.getHighEntropyValues(["architecture", "bitness"]).then(function (v) {
+      if (v.architecture !== "arm") return;
+      if (v.bitness === "32") {
+        btn.href = base + "2DStrike-armv7.apk";
+        btn.textContent = "Скачать APK · 70 МБ";
+        note.textContent = "Для вашего телефона выбрана версия armv7 (32 бита).";
+      } else if (v.bitness === "64") {
+        btn.href = base + "2DStrike-arm64.apk";
+        btn.textContent = "Скачать APK · 67 МБ";
+        note.textContent = "Для вашего телефона выбрана версия arm64 (64 бита).";
       }
-    });
-  });
-
-  loginForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var login = loginField.value.trim();
-    var badLogin = !login;
-    var badPassword = !passwordField.value.trim();
-    setInvalid(loginField, badLogin);
-    setInvalid(passwordField, badPassword);
-    if (badLogin || badPassword) {
-      hide(authConnecting);
-      hide(authOk);
-      show(loginError);
-      (badLogin ? loginField : passwordField).focus();
-      return;
-    }
-    hide(loginError);
-    hide(authOk);
-    authSubmit.disabled = true;
-    authSubmit.textContent = mode === 'login' ? 'ВХОДИМ…' : 'СОЗДАЁМ АККАУНТ…';
-    authConnectingText.textContent = mode === 'login'
-      ? 'Проверяем логин и пароль…'
-      : 'Создаём аккаунт…';
-    show(authConnecting);
-    statusText.textContent = mode === 'login'
-      ? 'Подключение: вход как ' + login + '…'
-      : 'Подключение: регистрация ' + login + '…';
-    authTimer = setTimeout(function () {
-      authTimer = null;
-      hide(authConnecting);
-      authSubmit.disabled = false;
-      authSubmit.textContent = submitLabel();
-      authOkText.textContent = mode === 'login'
-        ? 'Вы вошли как ' + login + '. Прогресс и статистика сохраняются в облаке.'
-        : 'Аккаунт ' + login + ' создан. Прогресс и статистика сохраняются в облаке.';
-      show(authOk);
-      statusText.textContent = mode === 'login'
-        ? 'Подключение: вход выполнен'
-        : 'Подключение: аккаунт создан';
-    }, 900);
-  });
-})();
-</script>
+    }).catch(function () {});
+  })();
+  </script>
 </body>
 </html>
